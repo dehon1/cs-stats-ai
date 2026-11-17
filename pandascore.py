@@ -3,12 +3,15 @@ import os
 import httpx
 from dotenv import load_dotenv
 from fastapi import HTTPException
+import time
 
 load_dotenv()
 
 BASE_URL = 'https://api.pandascore.co'
 TOKEN = os.getenv('PANDASCORE_TOKEN')
 TOP_TIERS = {'s', 'a', 'b'}
+CACHE_TTL = 300
+_cache: dict ={}
 
 ##para simplificar o json##
 # simplifica o json da PandaScore
@@ -33,7 +36,12 @@ def simplify_match(m: dict) -> dict:
     }
 
 ##para cuidar do token e dos erros##
-async def _get(path: str, params: dict | None = None):
+async def _get(path: str, params: dict | None = None, ttl: int = CACHE_TTL):
+    key = (path, tuple(sorted((params or {}).items())))
+    cached = _cache.get(key)
+    if cached and time.monotonic() - cached[0] < ttl:
+        return cached[1]
+
     if not TOKEN:
         raise HTTPException(500, 'PANDASCORE_TOKEN não configurado no .env')
     async with httpx.AsyncClient(timeout=10) as client:
@@ -46,7 +54,12 @@ async def _get(path: str, params: dict | None = None):
         raise HTTPException(404, 'Não encontrado na PandaScore')
     if resp.status_code != 200:
         raise HTTPException(resp.status_code, 'Erro ao consultar a PandaScore')
-    return resp.json()
+
+    data = resp.json()
+    _cache[key] = (time.monotonic(), data)
+    return data
+
+
 
 #filtra as partidas#
 async def _top_matches(path: str, params: dict, limit: int, max_pages: int = 5) -> list[dict]:
@@ -74,7 +87,7 @@ async def get_past_matches(limit: int = 10) -> list[dict]:
 
 ##nem sei qq eh isso##
 async def get_match(match_id: str) -> dict:
-    data = await _get(f'/matches/{match_id}')
+    data = await _get(f'/matches/{match_id}', ttl=60)
     return simplify_match(data)
 
 ##simplificar o json do time##
@@ -100,5 +113,5 @@ def simplify_team(t: dict) -> dict:
 
 ##procurar um time pelo id##
 async def get_team(team_id: str) -> dict:
-    data = await _get(f'/teams/{team_id}')
+    data = await _get(f'/teams/{team_id}', ttl=3600)
     return simplify_team(data)
