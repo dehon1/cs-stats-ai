@@ -17,6 +17,7 @@ class Match(BaseModel):
     best_of: int | None = None
     teams: list[MatchTeam] = []
     winner: str | None = None
+    winner_id: int | None = None
 
 
 class Player(BaseModel):

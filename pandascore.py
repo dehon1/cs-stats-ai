@@ -33,6 +33,7 @@ def simplify_match(m: dict) -> dict:
             for t in teams
         ],
         'winner': winner.get('name'),
+        'winner_id': winner.get('id'),
     }
 
 ##para cuidar do token e dos erros##

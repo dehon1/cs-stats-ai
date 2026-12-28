@@ -1,7 +1,9 @@
-from fastapi import FastAPI, Query
+from fastapi import FastAPI, Query, HTTPException
 
 from models import Match, Team
 from pandascore import _get, get_match, get_past_matches, get_upcoming_matches,get_team
+from stats import calculate_form
+from database import get_team_form
 
 app = FastAPI(title='CS Stats AI')
 
@@ -26,3 +28,11 @@ async def match_detail(match_id: str):
 @app.get('/teams/{team_id}', response_model=Team)
 async def team_detail(team_id: str):
     return await get_team(team_id)
+
+@app.get('/teams/{team_id}/form')
+def team_form(team_id: int):
+    matches = get_team_form(team_id)
+    form = calculate_form(team_id, matches)
+    if form['games'] == 0:
+        raise HTTPException(status_code=404, detail='Nenhuma partida encontrada para esse time')
+    return form
