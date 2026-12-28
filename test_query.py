@@ -35,8 +35,3 @@ def calculate_form(team_id, matches):
         'losses': losses,
         'winrate': winrate}
 print(calculate_form(99999, matches))
-
-# print(contador)
-
-# print(get_team_form(3210))
-
