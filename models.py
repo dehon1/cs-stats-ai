@@ -35,3 +35,11 @@ class Team(BaseModel):
     location: str | None = None
     image_url: str | None = None
     players: list[Player] = []
+
+
+class TeamForm(BaseModel):
+    team_id: int
+    games: int
+    wins: int
+    losses: int
+    winrate: float | None = None

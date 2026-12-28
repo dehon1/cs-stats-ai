@@ -1,7 +1,7 @@
 from fastapi import FastAPI, Query, HTTPException
 
-from models import Match, Team
-from pandascore import _get, get_match, get_past_matches, get_upcoming_matches,get_team
+from models import Match, Team, TeamForm
+from pandascore import get_match, get_past_matches, get_upcoming_matches,get_team
 from stats import calculate_form
 from database import get_team_form
 
@@ -29,7 +29,7 @@ async def match_detail(match_id: str):
 async def team_detail(team_id: str):
     return await get_team(team_id)
 
-@app.get('/teams/{team_id}/form')
+@app.get('/teams/{team_id}/form', response_model=TeamForm)
 def team_form(team_id: int):
     matches = get_team_form(team_id)
     form = calculate_form(team_id, matches)
