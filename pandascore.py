@@ -63,7 +63,8 @@ async def _get(path: str, params: dict | None = None, ttl: int = CACHE_TTL):
 
 
 #filtra as partidas#
-async def _top_matches(path: str, params: dict, limit: int, max_pages: int = 5) -> list[dict]:
+async def _top_matches(path: str, params: dict, limit: int, max_pages: int = 5, tiers=TOP_TIERS) -> list[dict]:
+    params = {'sort': '-scheduled_at', 'filter[status]': 'finished'}
     found: list[dict] = []
     for page in range(1, max_pages + 1):
         data = await _get(path, {**params, 'per_page': 100, 'page': page})

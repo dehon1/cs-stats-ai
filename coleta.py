@@ -22,7 +22,7 @@ team_b_id INTEGER,
 team_b_name TEXT,
 team_b_score INTEGER)
 ''')
-partidas = asyncio.run(get_past_matches())
+partidas = asyncio.run(get_past_matches(limit=500))
 for partida in partidas:
     time_a = partida['teams'][0]
     time_b = partida['teams'][1]
