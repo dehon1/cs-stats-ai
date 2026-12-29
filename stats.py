@@ -3,9 +3,9 @@ def calculate_form(team_id, matches):
     games = 0
     for partida in matches:
         
-        if partida[7] == team_id:
+        if partida['winner_id'] == team_id:
             wins +=1
-        if partida[1] == 'finished':
+        if partida['status'] == 'finished':
             games +=1
     losses = games - wins        
     if games != 0:
