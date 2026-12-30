@@ -36,6 +36,12 @@ class Team(BaseModel):
     image_url: str | None = None
     players: list[Player] = []
 
+class FormMatch(BaseModel):
+    date: str
+    opponent: str
+    opponent_id: int
+    result: str
+    score: str
 
 class TeamForm(BaseModel):
     team_id: int
@@ -43,3 +49,4 @@ class TeamForm(BaseModel):
     wins: int
     losses: int
     winrate: float | None = None
+    matches: list[FormMatch]
