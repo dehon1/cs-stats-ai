@@ -1,11 +1,17 @@
 from fastapi import FastAPI, Query, HTTPException
-
+from fastapi.middleware.cors import CORSMiddleware
 from models import Match, Team, TeamForm
 from pandascore import get_match, get_past_matches, get_upcoming_matches,get_team
 from stats import calculate_form
 from database import get_team_form
 
 app = FastAPI(title='CS Stats AI')
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=['http://127.0.0.1:5500'],
+    allow_methods=['GET'],
+    allow_headers=['*'],
+)
 
 
 @app.get('/health')
