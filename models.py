@@ -44,6 +44,7 @@ class FormMatch(BaseModel):
     score: str
 
 class TeamForm(BaseModel):
+    team_name: str | None = None
     team_id: int
     games: int
     wins: int
