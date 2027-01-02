@@ -19,10 +19,16 @@ async function loadForm() {
   const form = await response.json()
   
   teamName.textContent = form.team_name
-  summary.textContent = `Games: ${(form.games)}, Wins: ${(form.wins)} Losses:${(form.losses)}, Winrate ${form.winrate}`
+  summary.textContent = `Games: ${(form.games)}, Wins: ${(form.wins)}, Losses: ${(form.losses)}, Winrate ${form.winrate}%`
   for (const match of form.matches) {
     const link = document.createElement('a')
     const item = document.createElement('li')
+    if (match.result == 'W'){
+      item.classList.add('win')
+    }
+    else{
+      item.classList.add('loss')
+    }
     link.href = `?team=${match.opponent_id}`
     link.textContent = match.opponent
     item.appendChild(link)

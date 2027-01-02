@@ -1,0 +1,27 @@
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 0 16px;
+  background: #111;
+  color: #eee;
+}
+
+#matches {
+  list-style: none;
+  padding: 0;
+}
+
+
+#matches li {
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    background: #1c1c1c;
+    border-radius: 6px;
+}
+
+a {
+    color: #4da3ff;
+}
+.win  { border-left: 4px solid #2ecc71; }
+.loss { border-left: 4px solid #e74c3c; }
