@@ -21,8 +21,12 @@ async function loadForm() {
   teamName.textContent = form.team_name
   summary.textContent = `Games: ${(form.games)}, Wins: ${(form.wins)} Losses:${(form.losses)}, Winrate ${form.winrate}`
   for (const match of form.matches) {
+    const link = document.createElement('a')
     const item = document.createElement('li')
-    item.textContent = `${match.opponent} - ${match.score} (${match.result})`
+    link.href = `?team=${match.opponent_id}`
+    link.textContent = match.opponent
+    item.appendChild(link)
+    item.append(` - ${match.score} (${match.result})`)
     list.appendChild(item)
   }
 }
